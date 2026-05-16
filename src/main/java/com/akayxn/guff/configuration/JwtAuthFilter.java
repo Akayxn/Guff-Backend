@@ -2,7 +2,7 @@ package com.akayxn.guff.configuration;
 
 import com.akayxn.guff.model.User;
 import com.akayxn.guff.service.JwtService;
-import com.akayxn.guff.service.UserServiceImpl;
+import com.akayxn.guff.service.UserDetailsServiceImpl;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -10,7 +10,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -22,7 +21,7 @@ import java.io.IOException;
 public class JwtAuthFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
-    private final UserServiceImpl userService;
+    private final UserDetailsServiceImpl UserDetailsService;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
@@ -37,7 +36,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
         String email = jwtService.getEmailFromToken(token);
 
-       var loadedUser = userService.loadUserByUsername(email);
+       var loadedUser = UserDetailsService.loadUserByUsername(email);
 
        var isValid = jwtService.isValidToken((User) loadedUser,token);
 
