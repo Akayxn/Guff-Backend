@@ -30,8 +30,11 @@ public class Chat {
     @CreationTimestamp
     private LocalDateTime createdAt;
 
-    @OneToMany(mappedBy = "chat")
+    @OneToMany(mappedBy = "chat",cascade = CascadeType.ALL)
     private List<ChatUserList> chatUserList;
+
+    @OneToMany(mappedBy = "chat",cascade = CascadeType.ALL)
+    private  List<Message> messageList;
 
     @ManyToOne
     @JoinColumn(name = "created_by",nullable = false)
