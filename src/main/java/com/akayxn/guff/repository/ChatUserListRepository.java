@@ -14,4 +14,6 @@ public interface ChatUserListRepository extends JpaRepository<ChatUserList,Long>
     boolean existsByChatAndUser(Chat chat, User user);
 
     List<ChatUserList> findByUser(User user);
+
+    List<ChatUserList> findByChat(Chat chat);
 }
