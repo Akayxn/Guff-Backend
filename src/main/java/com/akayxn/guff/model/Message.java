@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @Entity
@@ -35,6 +36,9 @@ public class Message {
 
     @Enumerated(EnumType.STRING)
     private MessageType messageType;
+
+    @OneToMany(mappedBy = "message",cascade = CascadeType.ALL)
+    private List<MessageReadStatus> readStatuses;
 
 }
 
