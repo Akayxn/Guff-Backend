@@ -33,9 +33,6 @@ public class Chat {
     @OneToMany(mappedBy = "chat",cascade = CascadeType.ALL)
     private List<ChatUserList> chatUserList;
 
-    @OneToMany(mappedBy = "chat",cascade = CascadeType.ALL)
-    private  List<Message> messageList;
-
     @ManyToOne
     @JoinColumn(name = "created_by",nullable = false)
     private User createdBy;

@@ -1,6 +1,7 @@
 package com.akayxn.guff.model;
 
 import com.akayxn.guff.enums.Role;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -24,6 +25,7 @@ public class ChatUserList {
 
     @ManyToOne
     @JoinColumn(name = "chat_id",nullable = false)
+    @JsonIgnore
     private Chat chat;
 
     @ManyToOne

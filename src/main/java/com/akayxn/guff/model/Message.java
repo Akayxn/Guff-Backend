@@ -1,6 +1,7 @@
 package com.akayxn.guff.model;
 
 import com.akayxn.guff.enums.MessageType;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -25,10 +26,12 @@ public class Message {
 
     @ManyToOne
     @JoinColumn(name = "chat_id")
+    @JsonIgnore
     private Chat chat;
 
     @ManyToOne
     @JoinColumn(name = "sender_id")
+    @JsonIgnore
     private User sender;
 
     @CreationTimestamp
